@@ -1,14 +1,7 @@
 [tack]
 recomposable = true
 
-[inputs.nixpkgs]
-url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
-type = "fetch"
-
-[inputs.now-services]
-url = "git+https://codeberg.org/now-runner/now-services.git?shallow=1"
-type = "fetch"
-
-[inputs.adios]
-url = "github:llakala/lladios"
-type = "fetch"
+[inputs]
+nixpkgs = { url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst", type = "fetch" }
+now-services = { url = "git+https://codeberg.org/now-runner/now-services.git?shallow=1", type = "fetch" }
+adios = { url = "github:llakala/lladios", type = "fetch" }
