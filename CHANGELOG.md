@@ -1,12 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Require literal separators in globs
+
 ## 0.6.4 (2026-10-29)
 
 ### Fixed
 
 - Handle local runner's `extra-platforms` for builder discovery
 - Secure temporary directories from other users
-- Require literal separators in globs
 
 ### Changed
 
