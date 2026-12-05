@@ -210,7 +210,7 @@ in
         else
           jobSandbox;
 
-      nowSandbox = ((import ./. adios) { }).modules.sandbox sandboxArgs;
+      nowSandbox = (adios.eval (import ./. adios)).modules.sandbox sandboxArgs;
 
       script =
         text:

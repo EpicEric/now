@@ -23,22 +23,23 @@ let
       evalModule {
         inherit (pkgs) lib;
         module =
-          ((import ./. adios) {
-            options = {
-              "/step/nixpkgs" = {
-                inherit pkgs;
-              };
-              "/step/stepInputs" = {
-                inherit
-                  jobEnv
-                  jobPathLockdown
-                  jobSandbox
-                  placeholderName
-                  terminationTimeout
-                  ;
-              };
-            };
-          }).modules.step;
+          (adios.eval (
+            adios.lib.inject [
+              (import ./. adios)
+              {
+                modules.step.modules = {
+                  nixpkgs.options.pkgs.default = pkgs;
+                  stepInputs.options = {
+                    jobEnv.default = jobEnv;
+                    jobPathLockdown.default = jobPathLockdown;
+                    jobSandbox.default = jobSandbox;
+                    placeholderName.default = placeholderName;
+                    terminationTimeout.default = terminationTimeout;
+                  };
+                };
+              }
+            ]
+          )).modules.step;
         specialArgs = { inherit pkgs; };
         args = step;
       };

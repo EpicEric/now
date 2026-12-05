@@ -63,16 +63,21 @@ let
     evalModule {
       inherit (pkgs) lib;
       module =
-        ((import ./. adios) {
-          options = {
-            "/job/jobInputs" = {
-              inherit jobKey requiredSystemFeatures terminationTimeout;
-            };
-            "/job/nixpkgs" = {
-              inherit pkgs;
-            };
-          };
-        }).modules.job;
+        (adios.eval (
+          adios.lib.inject [
+            (import ./. adios)
+            {
+              modules.job.modules = {
+                nixpkgs.options.pkgs.default = pkgs;
+                jobInputs.options = {
+                  jobKey.default = jobKey;
+                  requiredSystemFeatures.default = requiredSystemFeatures;
+                  terminationTimeout.default = terminationTimeout;
+                };
+              };
+            }
+          ]
+        )).modules.job;
       specialArgs = specialArgs // {
         inherit pkgs;
       };

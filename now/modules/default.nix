@@ -1,5 +1,4 @@
-adios:
-adios {
+adios: {
   modules = {
     workflow = import ./workflow.nix adios;
     job = import ./job.nix adios;

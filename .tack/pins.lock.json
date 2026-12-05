@@ -1,11 +1,19 @@
 {
+  "$declared": {
+    "adios": "github:llakala/lladios"
+  },
   "adios": {
     "type": "github",
     "owner": "llakala",
     "repo": "lladios",
-    "rev": "8ee54755018cf81ad783c4f16aba62754c1d292b",
-    "narHash": "sha256-IV5G9jsEyYUhlx0K35ETQ7OvWWCl7sXxJI+E9kUIYdk=",
-    "lastModified": 1792419797
+    "rev": "57b787b56cd262eb7cc39d3ff7732c0384c4181d",
+    "narHash": "sha256-7OPe3+oXqnTJYKpOA2GT+yf32PAMNo9zPL6ekGsliMI=",
+    "lastModified": 1796349616,
+    "archive": {
+      "hash": "sha256-tA2h2lbqcvYrmQgFXH6ArQiTeEjnAa4Oh+UEi0sqKmM=",
+      "outHash": "sha256-ev+2fotZXy860Rsm+Lkuuq00z52jD6px6MS/vNbt190="
+    },
+    "public": true
   },
   "nixpkgs": {
     "type": "tarball",

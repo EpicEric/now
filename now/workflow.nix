@@ -97,16 +97,20 @@ in
 evalModule {
   inherit (pkgs) lib;
   module =
-    ((import ./modules adiosArgs) {
-      options = {
-        "/workflow/nixpkgs" = {
-          inherit pkgs;
-        };
-        "/workflow/workflowInputs" = {
-          inherit terminationTimeout mkOverlay;
-        };
-      };
-    }).modules.workflow;
+    (adios.eval (
+      adios.lib.inject [
+        (import ./modules adiosArgs)
+        {
+          modules.workflow.modules = {
+            nixpkgs.options.pkgs.default = pkgs;
+            workflowInputs.options = {
+              mkOverlay.default = mkOverlay;
+              terminationTimeout.default = terminationTimeout;
+            };
+          };
+        }
+      ]
+    )).modules.workflow;
   specialArgs = {
     runner = runnerFn { inherit pkgs; };
   };
